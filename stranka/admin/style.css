@@ -289,7 +289,7 @@ body {
 
 /* ---------- mobil ---------- */
 /* Na telefonu je zakladni obrazovka jen panel (pres cely displej).
-   Mapa se zapina tlacitkem v pravem hornim rohu (tridy na <body>). */
+   Mapa se zapina tlacitkem v pravem dolnim rohu (tridy na <body>). */
 
 #prepnuti { display: none; }
 
@@ -321,7 +321,6 @@ body {
 
     body.pohled-mapa .nadFull {
         margin: 0.7rem;
-        margin-right: 4.5rem;
         padding: 0.7rem;
         gap: 0.7rem;
     }
@@ -329,12 +328,8 @@ body {
     #prepnuti {
         display: flex;
         position: fixed;
-        top: 0.7rem;
         right: 0.7rem;
+        bottom: 0.7rem;
         z-index: 2000;
-    }
-
-    #prepnuti .kontrol {
-        background-color: rgba(255, 255, 255, 0.92);
     }
 }
