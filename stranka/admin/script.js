@@ -16,13 +16,16 @@ const seznam = document.getElementById('seznam');
 
 /* ---------- Zoom + posun plánu ---------- */
 let zoomed = 0;
-const maxZ = 15;
+const maxZ = 30;   // maximum zoomu (meritko = 1 + zoomed/10 => az 4x)
 let translateX = 0, translateY = 0;
 let isDown = false, startX = 0, startY = 0, tazeno = false;
 
 function aktualizujTransformaci() {
-    const meritko = 1 + (zoomed / 20);
+    const meritko = 1 + (zoomed / 10);
+    // menime sirku i vysku stejne, aby se kresba opravdu zvetsila
+    // (pri meritku 1 je vysledek stejny jako driv: presne do okna)
     svg.style.transform = `translate(${translateX}px, ${translateY}px)`;
+    svg.style.width = `calc(${meritko} * 100%)`;
     svg.style.height = `calc(${meritko} * 100%)`;
 }
 

@@ -288,9 +288,66 @@ body {
 }
 
 /* ---------- mobil ---------- */
+/* Na telefonu je zakladni obrazovka jen panel (pres cely displej).
+   Mapa se zapina tlacitkem v pravem hornim rohu (tridy na <body>). */
+
+.prepnuti { display: none; }
+
 @media (max-width: 800px) {
-    body { overflow: auto; }
-    .IF { flex-direction: column; height: auto; min-height: 100vh; }
-    .jedna { width: 100%; min-width: 0; max-height: 60vh; }
-    .dva { height: 70vh; flex: none; }
+    body { overflow: hidden; }
+
+    .IF {
+        flex-direction: column;
+        height: 100vh;
+        height: 100dvh;
+        padding: 0;
+        gap: 0;
+    }
+
+    .jedna {
+        width: 100%;
+        min-width: 0;
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+        padding: 3.8rem 1rem 1rem;
+    }
+
+    .dva { display: none; }
+
+    body.pohled-mapa .dva { display: block; }
+    body.pohled-mapa .jedna { display: none; }
+
+    body.pohled-mapa .nadFull {
+        margin: 0.7rem;
+        margin-right: 4.5rem;
+        padding: 0.7rem;
+        gap: 0.7rem;
+    }
+
+    .prepnuti {
+        display: flex;
+        position: fixed;
+        top: 0.7rem;
+        right: 0.7rem;
+        z-index: 2000;
+        width: 3rem;
+        height: 3rem;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        color: black;
+        cursor: pointer;
+        border: 2px solid rgba(0, 229, 229, 1);
+        border-radius: 1.1rem;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 0.2rem 0 rgba(0, 229, 229, 1);
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .prepnuti:active {
+        transform: scale(0.92);
+        box-shadow: none;
+    }
 }

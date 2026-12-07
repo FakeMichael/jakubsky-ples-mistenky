@@ -515,3 +515,97 @@ body {
     
 }
 
+
+/* ==================================== */
+/* 3. Mobil: zaklad je panel, mapa na tlacitko */
+/* ==================================== */
+
+.prepnuti { display: none; }
+
+@media (max-width: 800px) {
+    body { overflow: hidden; }
+
+    .IF {
+        height: 100vh;
+        height: 100dvh;
+        width: 100vw;
+    }
+
+    /* postranni panel pres cely displej */
+    .jedna {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        border: none !important;
+        border-radius: 0;
+        padding: 3.8rem 1rem 1rem;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .jedna .obsah,
+    #tabulka {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+    }
+
+    #zidlelist {
+        width: 100%;
+        max-height: none;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    /* mapa se zobrazuje jen na vyzadani */
+    .dva { display: none; }
+
+    body.pohled-mapa .dva { display: block; }
+    body.pohled-mapa .jedna { display: none; }
+
+    /* mapa pres celou sirku displeje */
+    body.pohled-mapa .toolbar {
+        width: calc(100% - 4.5rem);
+        padding-left: 1rem;
+        margin-top: 0.6rem;
+    }
+
+    body.pohled-mapa .plan-svg { margin-right: 0; }
+
+    body.pohled-mapa .rozlozeni-mistnosti {
+        height: calc(100vh - 6rem);
+        height: calc(100dvh - 6rem);
+    }
+
+    .prepnuti {
+        display: flex;
+        position: fixed;
+        top: 0.7rem;
+        right: 0.7rem;
+        z-index: 2000;
+        width: 3rem;
+        height: 3rem;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        color: black;
+        cursor: pointer;
+        border: 2px solid rgba(0, 229, 229, 1);
+        border-radius: 1.1rem;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 0.2rem 0 rgba(0, 229, 229, 1);
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .prepnuti:active {
+        transform: scale(0.92);
+        box-shadow: none;
+    }
+}

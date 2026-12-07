@@ -7,7 +7,7 @@ addplan();
 let Freesedadla;
 let nselected = 0;
 let zoomed = 0;
-let maxZ = 15;
+let maxZ = 30;   // maximum zoomu (meritko = 1 + zoomed/10 => az 4x)
 let lastblok = false;
 
 // Proměnné pro dragging
@@ -24,8 +24,11 @@ const blokList = document.getElementById('zidlelist');
 
 
 function aktualizujTransformaci() {
-    let meritko = 1 + (zoomed / 20); 
+    let meritko = 1 + (zoomed / 10); 
+    // menime sirku i vysku stejne, aby se kresba opravdu zvetsila
+    // (pri meritku 1 je vysledek stejny jako driv: presne do okna)
     svg.style.transform = `translate(${translateX}px, ${translateY}px)`;
+    svg.style.width = `calc(${meritko} *100%)`;
     svg.style.height = `calc(${meritko} *100%)`;
 }
 
