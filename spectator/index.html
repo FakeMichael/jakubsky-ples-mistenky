@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jakubský Ples Místenky - Ovládací Panel</title>
+    
+    <link rel="stylesheet" href="style.css?v=4"> 
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">    
+</head>
+<body>
+    
+    <div class="IF">
+        
+        <div class="dva" >
+            
+        <div class="toolbar">
+            <label class="nadFull">
+                <div class="Nkon"><div class="kontrol Fkontrol Rkon" >
+                    <i class="fa-solid fa-arrows-rotate glow"></i>
+                </div></div>
+                <div class="Nkon"><div  class="kontrol Fkontrol Fkon">
+                    <i id="full" class="fa-solid fa-expand glow"></i>
+                </div> </div>
+                <div class="Nkon"><div  class="kontrol Fkontrol Pkon"> <i class="fa-solid fa-plus glow"></i></div></div>
+                <div class="Nkon"><div class="kontrol Fkontrol Mkon"> <i class="fa-solid fa-minus glow"></i></div></div>
+            </label>
+
+            <div class="nadFull section " id="vybrane">
+            <i class="fa-solid fa-ticket"></i>
+                vybraných lístků: <span id="pocet">0</span> 
+            </div>
+
+            <div class="nadFull section " id="vybrane">
+            <i class="fa-solid fa-ticket"></i>
+                zbývá lístků: <span id="zbyva">0</span> 
+            </div>
+
+            <div class="nadFull section admin">
+                <span style="user-select: none;" class="toolbar-title">JAKUBSKÝ PLES: MÍSTENKY</span>
+
+            </div>
+
+        </div>
+
+            <div id="rozlozeni-mistnosti" class="rozlozeni-mistnosti">  
+                
+                </div>
+            </div>
+        
+            <div class="jedna" id="jedna">
+                <div class="obsah" id="tabulka">
+                    <div id="detail"> <h3 style="user-select: none" id="detail">Detail rezervace</h3> </div>
+                    <div class="shit">
+                        <input id="nameIN" class="pole" type="text" placeholder="Jméno">
+                    </div>
+                    <div class="shit">
+                        <input id="byIN" class="pole" type="text" placeholder="Přijal(a)">
+                    </div>
+                    <div id="anone" >
+                        <div class="Okon"><div id="xmark" class="kontrol xmark"><i class="fa-solid fa-xmark"></i></div></div>
+                        <div class="space-between"> </div>
+                        <div class="Okon"><div id="check" class="kontrol check"><i class="fa-solid fa-check"></i></div></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        
+
+    <div id="prepnuti" title="Zobrazit mapu">
+        <div class="kontrol prepnutiC"><i class="fa-solid fa-map" aria-hidden="true"></i></div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script type="module" src="../mobil.js?v=4" defer> </script>
+    <script type="module" src="script.js" defer> </script>
+    <script type="module" src="token.js" defer> </script>
+    <script type="module" src="click.js" defer> </script>
+</body>
+</html>

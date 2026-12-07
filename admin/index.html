@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jakubský Ples Místenky - Admin</title>
+
+    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="IF">
+
+        <!-- LEVÝ PANEL: seznam rezervací -->
+        <div class="jedna">
+            <div class="hlavicka">
+                <h3 class="nadpis"><i class="fa-solid fa-user-shield"></i> Správa rezervací</h3>
+                <a id="zpet" class="zpet" href="../spectator/"><i class="fa-solid fa-arrow-left"></i> zpět</a>
+            </div>
+
+            <div id="chyba" class="chyba" hidden></div>
+
+            <div class="staty">
+                <div class="stat"><span id="s-obsazeno">0</span><small>obsazeno</small></div>
+                <div class="stat"><span id="s-volno">0</span><small>volno</small></div>
+                <div class="stat"><span id="s-trzba">0</span><small>Kč</small></div>
+            </div>
+
+            <div class="hledani">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input id="hledat" type="text" placeholder="Hledat jméno, příjemce, sedadlo…" autocomplete="off">
+            </div>
+
+            <div id="seznam" class="seznam"></div>
+        </div>
+
+        <!-- PRAVÝ PANEL: plán sálu -->
+        <div class="dva">
+            <label class="nadFull">
+                <div class="Nkon"><div class="kontrol Fkontrol Rkon" title="Obnovit pohled"><i class="fa-solid fa-arrows-rotate glow"></i></div></div>
+                <div class="Nkon"><div class="kontrol Fkontrol Pkon" title="Přiblížit"><i class="fa-solid fa-plus glow"></i></div></div>
+                <div class="Nkon"><div class="kontrol Fkontrol Mkon" title="Oddálit"><i class="fa-solid fa-minus glow"></i></div></div>
+                <div class="Nkon"><div class="kontrol Fkontrol Ekon" title="Export do CSV"><i class="fa-solid fa-file-csv glow"></i></div></div>
+            </label>
+
+            <div id="rozlozeni-mistnosti" class="rozlozeni-mistnosti"></div>
+        </div>
+    </div>
+
+    <div id="prepnuti" title="Zobrazit mapu">
+        <div class="kontrol prepnutiC"><i class="fa-solid fa-map" aria-hidden="true"></i></div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script type="module" src="../mobil.js?v=4"></script>
+    <script type="module" src="token.js"></script>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="click.js"></script>
+</body>
+</html>
