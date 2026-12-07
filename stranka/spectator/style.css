@@ -92,7 +92,7 @@ body {
 
     font-size: 1.2rem;
 
-    transition: border-radius 0.2s ease-in-out, background-color 0.5s, transform 0.2s, box-shadow 0.2s, border 0.2s;
+    transition: border-radius 0.2s ease-in-out, background-color 0.5s, transform 0.2s, box-shadow 0s, border 0.2s;
     color: black;
 }
 
@@ -111,7 +111,7 @@ body {
 
 .kontrol:hover {
 
-    background-color: #e7eff700;
+
     border-radius: 0.5rem;
 }
 
@@ -430,7 +430,6 @@ body {
 }
 
 .nadFull {
-    background-color: none;
     position: relative;
     z-index: 1001;
 
@@ -585,6 +584,17 @@ body {
         height: calc(100dvh - 6rem);
     }
 
+    .kontrol:hover {
+    border-radius: 1.2rem !important;
+    }
+
+    .kontrol:active {
+        transform: scale(1);
+        margin-top: 0.3rem;
+        border-radius: 1.2rem !important;
+        border: 2px solid rgba(0, 229, 229, 1);
+    }
+
     /* obal ma pevnou velikost jako .Nkon, aby se pri stisku
        (kdy .kontrol ztrati ramecek) zmensoval kolem stredu */
     #prepnuti {
@@ -597,5 +607,9 @@ body {
         right: 0.7rem;
         bottom: 0.7rem;
         z-index: 2000;
+    }
+
+    .prepnutiC {
+        background-color: rgba(255, 255, 255, 0.913) ;      
     }
 }
