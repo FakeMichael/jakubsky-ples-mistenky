@@ -1,0 +1,517 @@
+/* ==================================== */
+/* 1. Reset a základní styly */
+/* ==================================== */
+body {
+    font-family: 'Monospace', Lucida Console;
+    background: #D9E7FFD4;
+    background: radial-gradient(circle,rgba(217, 231, 255, 0.741) 14%, rgba(227, 255, 231, 0.701) 82%);
+    overflow: hidden;
+}
+
+.body-back {
+    background: #D9E7FFD4;
+    background: radial-gradient(circle,rgba(217, 231, 255, 0.741) 14%, rgba(227, 255, 231, 0.701) 82%);
+}
+
+
+/* ==================================== */
+/* 2. Styly pro Toolbar (hlavní panel) */
+/* ==================================== */
+
+.toolbar {
+    scrollbar-width: none;
+    position: relative !important; 
+    gap: 1rem;
+    height: fit-content;
+    width: calc(100% - 440px);
+
+    justify-content: left; 
+    display: flex;
+    overflow-y: hidden;
+    overflow-x: scroll;
+    align-items: center;
+    background: transparent;
+
+    margin-top: 1rem;
+    padding: 0.1rem;
+    padding-left: 2rem;
+    z-index: 1001;
+    border-radius: 2rem;
+}
+
+#vybrane {
+    font-size: 1.2em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    transition: 0.5s ease-in-out, box-shadow 0.5s ease-in-out, border 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+#vybrane.on {
+    font-size: 1.2em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-radius: 0.7rem;
+
+    transition: 0.5s ease-in-out;
+}
+
+#vybrane.on i {
+    transform: rotate(45deg);
+
+    transition: 0.5s ease-in-out;
+}
+
+.zoom-controls {
+    position: relative;
+    justify-content: start;
+    justify-items: center;
+    margin: 1rem 2rem;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.kontrol {
+    -webkit-tap-highlight-color: transparent;
+    display: flex;
+    cursor: pointer;
+    user-select: none;
+    justify-content: center;
+    align-items: center;
+    height: 3rem;
+    width: 3rem;
+    background-color: rgba(255, 255, 255, 0);
+    border-radius: 1.2rem;
+    border-color: none;
+    outline-color: none;
+    outline-style: none;
+    box-shadow: 0rem 0.2rem 0rem rgba(0, 229, 229, 1);
+    border: 2px solid rgba(0, 229, 229, 1);
+
+    font-size: 1.2rem;
+
+    transition: border-radius 0.2s ease-in-out, background-color 0.5s, transform 0.2s, box-shadow 0.2s, border 0.2s;
+    color: black;
+}
+
+#check.on {
+    color: rgba(152, 129, 0, 0.865);
+    background-color: rgba(238,204,0);
+    box-shadow: transparent;
+    border: 2px solid rgba(0, 229, 229, 1);
+}
+
+#xmark.on {
+    color: rgb(157, 58, 41);
+    background-color: tomato;
+    box-shadow: transparent;
+}
+
+.kontrol:hover {
+
+    background-color: #e7eff700;
+    border-radius: 0.5rem;
+}
+
+.kontrol:active {
+    transform: scale(0.9);
+    background-color: rgba(0, 229, 229, 1);
+    border-radius: 0.5rem;
+
+    box-shadow: none;
+    border: transparent;
+}
+
+/* Název systému */
+.toolbar-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    color: rgb(0, 0, 0);
+}
+
+.toolbar-item {
+    margin-left: 2em;
+    margin-right: 2em;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    color: white;
+}
+
+.section {
+    user-select: none;
+    padding-left: 1.6rem !important;
+    padding-right: 1.6rem !important;
+}
+
+/* ==================================== */
+
+.IF {
+    height: 100vh;      /* Na celou výšku obrazovky */
+    width: 100vw;
+    position: relative;
+    
+}
+
+.jedna {
+    position: absolute;
+    overflow: hidden;
+    right: 0;   
+    top: 0;
+    margin-top: 1rem;
+    width: 350px;
+    height: calc(100% - 3rem);
+
+    background: rgba(245, 245, 245, 0.862);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 2px rgb(255, 255, 255) , inset 0 0 5rem rgb(255, 255, 255); 
+    pointer-events: auto; 
+    z-index: 1001;
+
+    border-radius: 1rem;
+    margin-right: 1.8rem;
+    
+    border: 5px solid rgb(255, 245, 245) !important;
+}
+
+#zidlelist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    
+    max-height: calc(100% - 22.5rem);
+    overflow-y: auto;     /* Povolí svislé scrollování, když je seznam dlouhý */
+    overflow-x: hidden;   /* Zakáže vodorovné scrollování */
+    
+    padding-right: 5px;   /* Prostor pro scrollbar */
+    margin-bottom: 15px;
+}
+
+.nadblok{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+
+    height: 5.5rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.redcircle {
+    color: rgb(255, 0, 0);
+    scale: 1.5;
+    transition: scale 0.05s linear;
+
+    margin: 1rem;
+}
+
+.redcircle:active {
+    scale: 1.3;
+    transform-origin: center;
+}
+
+.zidleblok {
+    display: inline-flex !important;
+    
+    
+    align-items: center !important;
+    flex-direction: row !important;
+    gap: 0.6rem !important;
+
+    padding: 0rem 0rem !important;
+    height: 4rem !important;
+    width: fit-content !important;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    color: rgba(0, 0, 0, 0.828);
+    box-shadow: 0 0 2rem white, inset 0 0 0.3rem white;
+    
+    font-size: 1.2rem;
+    position: relative;
+    padding-top: 1rem;
+    background: #E2D9FF;
+    background: linear-gradient(92deg, rgba(226, 217, 255, 0.005) 0%, rgba(255, 255, 255, 1) 100%);
+
+    border-radius: 1.4rem;
+    min-height: fit-content;
+
+}
+
+.kontrol2 {
+    border: 3px solid rgba(0, 229, 229, 1);
+    box-shadow: 0rem 0.3rem 0rem rgba(0, 229, 229, 1);
+}
+
+.kontrol2:active {
+    margin-top: 0.3rem;
+    border: 3px solid rgba(0, 229, 229, 1);
+    box-shadow: 0rem 0rem 0rem rgba(0, 229, 229, 1);
+}
+
+.onezidle {
+    width: 1.2rem;
+    height: 100%;
+    aspect-ratio: 1;
+
+    margin-right: 0.2rem;
+    margin-left: 1rem;
+    
+    stroke: none;
+    stroke-width: none;
+}
+
+.ne {
+    background-color: rgba(255, 99, 71, 0.639);
+    border-radius: 2rem;
+    aspect-ratio: 1;
+    width: 2.2rem;
+    height: 2.2rem;
+}
+
+.overflow-hidden {
+    overflow: hidden;
+    height: 100%;
+    width: 9rem;
+    text-wrap: nowrap;
+    user-select: none;
+
+    margin-right: 1rem;
+}
+
+.inblok {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.obsah {
+    overflow: hidden;
+    flex-shrink: 0;
+
+    color: rgba(0, 0, 0, 0.828);
+    
+    font-size: 1.2rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem;
+    padding-top: 1rem;
+
+    border-radius: 1.5rem;
+    width: 20rem;
+    height: 20rem;
+}
+
+#tabulka {
+    align-items: center;
+    padding-top: none;
+    padding-bottom: 1rem;
+
+}
+
+.shit {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 0.5em 1em;
+    align-items: center;
+
+}
+
+#check, #xmark {
+
+    width: 5rem;
+    margin: 0rem;
+
+    transition: 0.1s ease-in-out;
+}
+
+#anone {
+    
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.3rem;
+    margin-bottom: 0.6rem;
+    margin-left: 2rem;
+    margin-right: 2rem;
+}
+
+.Nkon {
+    width: 3.3rem;
+    overflow: visible;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Okon {
+    width: 6rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.space-between {
+    flex: 1;
+    width: 3rem;
+}
+
+.pole {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1em;
+    height: 1em;
+    width: 100%;
+    margin-left: 1em;
+    margin-right: 1em;
+    padding: 1rem;
+    padding-left: 1.5rem;
+    background-color:  rgba(0, 0, 0, 0.035);
+
+    border: none;
+    outline: none;
+    outline-style: hidden;
+    border-radius: 2rem;
+    transition: box-shadow 0.5s ease-in-out, transform 0;
+}
+
+.pole:focus {
+    box-shadow: 0rem 0.3rem 0rem #cccccc76; 
+    outline: none;
+    transition: 1s;     
+}
+
+.pole:hover {
+    box-shadow: 0rem 0rem 0rem #cccccc79; 
+    outline: none;
+    transition: 1s;     
+}
+
+#detail {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: transparent;
+
+    width: 19rem;
+    height: 3rem;
+    padding: 0rem 1rem;
+    margin-bottom: 1rem;
+}
+
+
+
+.dva {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Plánek teď zabírá celou šířku */
+    height: 100%;
+    z-index: 1;
+    user-select: none; 
+    -webkit-user-drag: none;
+}
+
+.dva:active {
+    cursor: grabbing;
+}
+
+.nadFull {
+    background-color: none;
+    position: relative;
+    z-index: 1001;
+
+    padding: 1rem;
+    border-radius: 1.9rem;
+
+    display: flex;
+    flex-direction: row !important;
+    gap: 1rem ;
+    width: fit-content;
+    height: 3rem;
+    align-items: center;
+
+    background-color: rgba(255, 255, 255, 0.692);
+    backdrop-filter: blur(0.4rem);        
+    -webkit-backdrop-filter: blur(0.4rem);
+
+    border: 4px solid rgba(255, 245, 245, 0.775) !important;
+}
+
+
+.rozlozeni-mistnosti {
+    overflow: visible; 
+    position: relative;
+    width: auto;
+    height: calc(100vh - 7rem);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rozlozeni-mistnosti::-webkit-scrollbar {
+    display: none;
+}
+
+.plan-svg {
+    position: absolute;
+    width: 100%;
+    height: auto; 
+    transform-origin: center center; 
+    transition: none;
+    margin-right: 350px;
+
+    shape-rendering: geometricPrecision;
+    image-rendering: -webkit-optimize-contrast;
+    will-change: transform, height;
+}
+
+.zidle-svg {
+    -webkit-tap-highlight-color: transparent !important;
+    fill: rgba(238, 204, 0, 1);
+    cursor: pointer;
+    transition: fill 0.2s, r 0.2s;
+}
+
+.zidle-svg:active {
+    fill: rgba(204, 175, 1, 1);
+}
+
+.zidle-svg.on {
+    fill: tomato;
+}
+
+.obrys.zidle-svg {
+    stroke: black;
+    stroke-width: 3px;
+}
+
+.obrys.zidleblok {
+    border: 3px solid rgb(0, 134, 134);
+    box-shadow: 0rem 0.3rem 0rem rgb(0, 134, 134);
+}
+
+.obrys.zidleblok:active {
+    border: 3px solid rgb(0, 134, 134);
+    box-shadow: 0rem 0rem 0rem rgb(0, 134, 134);
+}
+
+.zidle-svgoff {
+    fill: rgb(216, 216, 216);
+    cursor: default;
+    
+}
+

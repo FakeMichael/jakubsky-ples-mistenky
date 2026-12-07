@@ -1,0 +1,296 @@
+body {
+    margin: 0;
+    font-family: 'Monospace', Lucida Console;
+    background: radial-gradient(circle, rgba(217, 231, 255, 0.741) 14%, rgba(227, 255, 231, 0.701) 82%);
+    font-size: 1.05rem;
+    overflow: hidden;
+}
+
+.IF {
+    position: relative;
+    display: flex;
+    padding: 1rem;
+    gap: 1.2rem;
+    box-sizing: border-box;
+    height: 100vh;
+}
+
+/* ---------- levý panel ---------- */
+.jedna {
+    width: 38%;
+    min-width: 20rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1rem;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    border-radius: 1.2rem;
+    background-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(0.4rem);
+    -webkit-backdrop-filter: blur(0.4rem);
+}
+
+.hlavicka {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.nadpis {
+    margin: 0;
+    font-size: 1.1rem;
+    user-select: none;
+}
+
+.zpet {
+    color: black;
+    text-decoration: none;
+    padding: 0.3rem 0.8rem;
+    border-radius: 1rem;
+    border: 2px solid rgba(0, 229, 229, 1);
+    box-shadow: 0 0.2rem 0 rgba(0, 229, 229, 1);
+    font-size: 0.9rem;
+    transition: border-radius 0.2s, transform 0.1s;
+}
+.zpet:hover { border-radius: 0.4rem; }
+.zpet:active { transform: scale(0.95); box-shadow: none; }
+
+.chyba {
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.8rem;
+    background: tomato;
+    color: white;
+    font-size: 0.9rem;
+}
+
+.staty {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.8);
+    border: 3px solid rgba(0, 229, 229, 1);
+    box-shadow: 0 0.25rem 0 rgba(0, 229, 229, 1);
+}
+.stat span { font-size: 1.5rem; font-weight: bold; }
+.stat small { color: gray; }
+
+.hledani {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1rem;
+    border-radius: 2rem;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+.hledani i { color: gray; }
+.hledani input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+}
+
+/* ---------- seznam ---------- */
+.seznam {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0.2rem 0.2rem 1rem;
+}
+
+.prazdno {
+    text-align: center;
+    color: gray;
+    padding: 2rem 0;
+}
+
+.karta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.8rem 1rem;
+    border-radius: 1rem;
+    background: linear-gradient(92deg, rgba(226, 217, 255, 0.15) 0%, rgba(255, 255, 255, 1) 100%);
+    border: 3px solid white;
+    box-shadow: 0 0 1rem white;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.karta:hover { border-color: rgba(0, 229, 229, 0.5); }
+.karta.vybrana {
+    border-color: rgb(0, 134, 134);
+    box-shadow: 0 0.3rem 0 rgb(0, 134, 134);
+}
+
+.karta-hlava {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+.karta-jmeno { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.karta-akce { display: flex; gap: 0.3rem; flex-shrink: 0; }
+.karta-meta { color: gray; font-size: 0.85rem; }
+.karta-cena { font-size: 0.9rem; }
+
+.ikonka {
+    width: 2.2rem;
+    height: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(0, 229, 229, 1);
+    border-radius: 0.9rem;
+    background: transparent;
+    cursor: pointer;
+    transition: border-radius 0.2s, background-color 0.2s, transform 0.1s;
+}
+.ikonka:hover { border-radius: 0.4rem; background-color: #e7eff7; }
+.ikonka:active { transform: scale(0.9); }
+.ikonka.nebezpecne { border-color: tomato; color: rgb(185, 68, 47); }
+.ikonka.nebezpecne:hover { background-color: tomato; color: white; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.15rem 0.3rem 0.15rem 0.7rem;
+    border-radius: 1rem;
+    background: rgba(238, 204, 0, 0.35);
+    font-size: 0.9rem;
+}
+.chip-x {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: rgb(185, 68, 47);
+    padding: 0.1rem 0.4rem;
+    border-radius: 50%;
+}
+.chip-x:hover { background: tomato; color: white; }
+
+/* ---------- pravý panel: plán ---------- */
+.dva {
+    position: relative;
+    flex: 1;
+    z-index: 1;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-drag: none;
+    border-radius: 1.2rem;
+}
+
+.nadFull {
+    position: absolute;
+    z-index: 1001;
+    margin: 1rem;
+    padding: 1rem;
+    border-radius: 1.9rem;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    width: fit-content;
+    height: 3rem;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.603);
+    backdrop-filter: blur(0.4rem);
+    -webkit-backdrop-filter: blur(0.4rem);
+    border: 4px solid rgba(255, 245, 245, 0.775);
+}
+
+.Nkon {
+    width: 3.3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.kontrol {
+    -webkit-tap-highlight-color: transparent;
+    display: flex;
+    cursor: pointer;
+    user-select: none;
+    justify-content: center;
+    align-items: center;
+    height: 3rem;
+    width: 3rem;
+    background-color: rgba(255, 255, 255, 0);
+    border-radius: 1.2rem;
+    box-shadow: 0 0.2rem 0 rgba(0, 229, 229, 1);
+    border: 2px solid rgba(0, 229, 229, 1);
+    font-size: 1.2rem;
+    color: black;
+    transition: border-radius 0.2s ease-in-out, background-color 0.5s, transform 0.2s, box-shadow 0.2s, border 0.2s;
+}
+.kontrol:hover { border-radius: 0.5rem; }
+.kontrol:active {
+    transform: scale(0.9);
+    background-color: rgba(0, 229, 229, 1);
+    border-radius: 0.5rem;
+    box-shadow: none;
+    border: transparent;
+}
+
+.rozlozeni-mistnosti {
+    position: relative;
+    overflow: visible;
+    width: auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+}
+
+.plan-svg {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    transform-origin: center center;
+    transition: none;
+    z-index: 0;
+}
+
+.zidle-svg {
+    -webkit-tap-highlight-color: transparent !important;
+    fill: rgba(238, 204, 0, 1);
+    cursor: pointer;
+    transition: fill 0.2s ease-in-out;
+}
+
+/* obsazené sedadlo (v adminu klikatelné – vybere rezervaci) */
+.zidle-svgoff {
+    fill: rgb(150, 160, 172);
+    cursor: pointer;
+    transition: fill 0.2s ease-in-out;
+}
+
+.obrys.zidle-svgoff {
+    fill: tomato;
+    stroke: black;
+    stroke-width: 3px;
+}
+
+/* ---------- mobil ---------- */
+@media (max-width: 800px) {
+    body { overflow: auto; }
+    .IF { flex-direction: column; height: auto; min-height: 100vh; }
+    .jedna { width: 100%; min-width: 0; max-height: 60vh; }
+    .dva { height: 70vh; flex: none; }
+}
