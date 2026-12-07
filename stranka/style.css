@@ -1,4 +1,5 @@
 body {
+  margin: 0;
   opacity: 1;
   font-family: 'Monospace', Lucida Console;
   background: linear-gradient(180deg, #e3ffe7 0%, #d9e7ff 100%)
@@ -24,12 +25,12 @@ body {
   padding-right: 3rem;
   padding-top: 2rem;
   padding-bottom: 2rem;
-  margin-left: auto;
-  margin-right: auto;
+
 
   border-radius: 1rem;
 
-  width: 20rem;
+  box-sizing: border-box;
+  width: min(26rem, calc(100vw - 1.5rem));
   height: fit-content;
   display: flex;
   flex-direction: column;
@@ -42,6 +43,7 @@ body {
 }
 
 .pole {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -74,11 +76,12 @@ body {
 
 #okodiv {
   position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-right: -18.5rem;
-  margin-left: auto;
   width: 3rem;
   height: 2rem;
   color: gray;
