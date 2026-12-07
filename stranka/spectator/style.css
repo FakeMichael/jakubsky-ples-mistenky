@@ -2,6 +2,7 @@
 /* 1. Reset a základní styly */
 /* ==================================== */
 body {
+    margin: 0;
     font-family: 'Monospace', Lucida Console;
     background: #D9E7FFD4;
     background: radial-gradient(circle,rgba(217, 231, 255, 0.741) 14%, rgba(227, 255, 231, 0.701) 82%);
@@ -520,7 +521,7 @@ body {
 /* 3. Mobil: zaklad je panel, mapa na tlacitko */
 /* ==================================== */
 
-.prepnuti { display: none; }
+#prepnuti { display: none; }
 
 @media (max-width: 800px) {
     body { overflow: hidden; }
@@ -584,28 +585,15 @@ body {
         height: calc(100dvh - 6rem);
     }
 
-    .prepnuti {
+    #prepnuti {
         display: flex;
         position: fixed;
         top: 0.7rem;
         right: 0.7rem;
         z-index: 2000;
-        width: 3rem;
-        height: 3rem;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.2rem;
-        color: black;
-        cursor: pointer;
-        border: 2px solid rgba(0, 229, 229, 1);
-        border-radius: 1.1rem;
-        background: rgba(255, 255, 255, 0.92);
-        box-shadow: 0 0.2rem 0 rgba(0, 229, 229, 1);
-        -webkit-tap-highlight-color: transparent;
     }
 
-    .prepnuti:active {
-        transform: scale(0.92);
-        box-shadow: none;
+    #prepnuti .kontrol {
+        background-color: rgba(255, 255, 255, 0.92);
     }
 }
