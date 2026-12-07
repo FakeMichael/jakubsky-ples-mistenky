@@ -325,8 +325,14 @@ body {
         gap: 0.7rem;
     }
 
+    /* obal ma pevnou velikost jako .Nkon, aby se pri stisku
+       (kdy .kontrol ztrati ramecek) zmensoval kolem stredu */
     #prepnuti {
         display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 3.3rem;
+        height: 3.3rem;
         position: fixed;
         right: 0.7rem;
         bottom: 0.7rem;
